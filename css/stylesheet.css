@@ -1,0 +1,57 @@
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+p {
+    font-size: 25px;
+    font-weight: lighter;
+    width: 50%;
+    background-color: burlywood;
+    top: 0%;
+}
+
+div {
+    font-size: 40px;
+    width: 50%;
+    margin: auto;  
+    font-weight: bold;
+    position: static;
+}
+
+table, tr, td, b {
+    background: burlywood;
+}
+
+img {
+    width: auto;
+    height: 150px;
+}
+
+h1 {
+    font-size: 50px;
+    font-family: 'Pirata One', cursive;
+    color: #ffdd44;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 10px black;
+}
+
+.center {
+    text-align: center;
+}
+
+#border {
+    border: 4px solid black;
+    background: burlywood;
+    border-radius: 15px 5px 15px 5px;
+}
+
+.box {
+    margin: 10px auto 10px auto;
+    padding: 30px 20px 30px 20px;
+}
+
+#portrait {
+    border: 3px groove gold;
+}
+
+

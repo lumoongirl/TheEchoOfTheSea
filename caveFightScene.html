@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Echo Of The Sea</title>
+    <link rel="stylesheet" href="css/PirateGame.css">
+</head>
+<body>
+    <div class="left-section" style="background-image: url('images/cave.jpg'); background-size: cover;">
+        
+        <div class="text-box">
+            <p id="dialogue"></p>
+            <div class="choices" id="choices-container"></div>
+        </div>
+    </div>
+    <div class="right-section">
+        <h2>Inventory</h2>
+        <div class="inventory">
+            <div><img class="inventory-options" src="images/HeartOfTheAbyss.png"></div><div>2</div><div>3</div>
+            <div>4</div><div>5</div><div>6</div>
+        </div>
+        <h2>Status</h2>
+        <div class="status-bar"><div class="progress" style="width: 50%;">Navigation</div></div>
+        <div class="status-bar"><div class="progress" style="width: 100%;">Battling</div></div>
+        <div class="status-bar"><div class="progress" style="width: 100%;">Minigames</div></div>
+    </div>
+
+    <button class="save-button" onclick="saveGame()">Save & Exit</button>
+
+    <script src="js/contrast.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/caveFightScene.js"></script>
+    <script>
+        //GAME ID
+        let gameID = sessionStorage.getItem("gameID");
+        console.log(gameID);
+        //EVENT ID
+        let eventID = 10;
+        sessionStorage.setItem("eventID", eventID);
+
+        //INVENOTRY ID
+        let inventoryID = sessionStorage.getItem("inventoryID");
+
+
+        let newGameQuery = `UPDATE itemsTBL SET inventoryID =${inventoryID} WHERE itemID =5`; //MUST FIX DATABASE RELATIONSHIP!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    try {
+        dbConfig.set("query", newGameQuery); // Ensure `dbConfig` is valid
+        //Log Query
+        console.log(dbConfig.toString());
+    } catch (error) {
+        console.error("Error setting query in dbConfig:", error);
+        return; // Exit if there's an error
+    }
+
+    try {
+        let gameResponse = await fetch(dbConnectorUrl, {
+            method: "POST",
+            body: dbConfig
+        });
+
+        let gameResult = await gameResponse.json();
+        console.log("response processed");
+
+        if (gameResult.success) {
+            console.log("response success: item saved");
+            //sessionStorage.setItem("contrast", contrastMode)
+            // ✅ NEW: redirect ALL users to the game (main menu)
+            //window.location.href = "";
+
+        }else{
+          console.log("Error");
+          
+          //window.location.href = "charSelect.html";
+        }
+    } catch (error) {
+        console.error("Error insertig inventory:", error);
+    }
+    </script>
+    <script src="js/saveGame.js"></script>
+</body>
+</html>

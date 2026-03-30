@@ -1,0 +1,159 @@
+<DOCTYPE !html>
+<html>
+<head>
+    <title>Game</title>
+    <link rel="stylesheet" href="css\stylesheet.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+</head>
+<body style="background: linear-gradient( rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5) ), url(images/treasuremap.jpeg);">
+    <div id="border" style="position: sticky; top: 0; text-align: center;">
+        <h1>The Echo of the Sea</h1>
+    </div>
+    <br>
+    <div class="box" id="border">
+        <table>
+            <tr>
+                <td><img id="portrait" src="images\MorganLeclair.jpg" alt="Pirate 1"></td>
+                <td style="width: 80%; padding: 3px;">
+                    <b style="font-size: 25px;">Morgan Leclair</b><br><br>
+                    A charismatic pirate with charm and wit as sharp as his cutlass. He's a favourite among his crew for his infectious laugh, but his silver 
+                    tongue has been known to charm his way out of any situation. A master strategist and an untarnished reputation<br><br>
+                    <b>Stats:</b> High Intelligence and Charisma
+                </td>
+                <td style="text-align: center;"><button onclick="updateCharacter('Morgan Leclair')" style="
+                    margin: 5px;
+                    padding: 10px;
+                    background: #d4af37;
+                    border: none;
+                    cursor: pointer;
+                    color: black;
+                    font-weight: bold;
+                    border-radius: 5px;"">Choose Character</button></td>
+            </tr>
+        </table>  
+    </div>
+    <div class="box" id="border">
+        <table>
+            <tr>
+                <td><img id="portrait" src="images\ScarlettMcShane.jpg" alt="Pirate 1"></img></td>
+                <td style="width: 80%; padding: 3px;">
+                    <b style="font-size: 25px;">Scarlett McShane</b><br><br>
+                    A swift and elusive pirate thief, Scarlett has years of experience in infiltration and espionage. A master of stealth who can move unnoticed through any area, 
+                    with a knack for lockpicking and pickpocketing.<br><br>
+                    <b>Stats:</b> High Stealth and Dexterity
+                </td>
+                <td style="text-align: center;"><button onclick="updateCharacter('Scarlett McShane')" style="
+                    margin: 5px;
+                    padding: 10px;
+                    background: #d4af37;
+                    border: none;
+                    cursor: pointer;
+                    color: black;
+                    font-weight: bold;
+                    border-radius: 5px;"">Choose Character</button></td>
+            </tr>
+        </table>
+    </div>
+    <div class="box" id="border">
+        <table>
+            <tr>
+                <td><img id="portrait" src="images\RileyHook.jpg" alt="Pirate 1"></img></td>
+                <td style="width: 80%; padding: 3px;">
+                    <b style="font-size: 25px;">Riley Hook</b><br><br>
+                    A tower of strength in the heat of battle, Riley Hook is a seasoned veteran with many weapons. Their experience has sculpted their body to become
+                    one that can overpower any foe. They have a high profiency with a range of weapons, as well as overwhelming strength. <br><br>
+                    <b>Stats:</b> High Strength and Skill with Weapons
+                </td>
+                <td style="text-align: center;"><button onclick="updateCharacter('Riley Hook')" style="
+                    margin: 5px;
+                    padding: 10px;
+                    background: #d4af37;
+                    border: none;
+                    cursor: pointer;
+                    color: black;
+                    font-weight: bold;
+                    border-radius: 5px;"">Choose Character</button></td>
+              
+            </tr>
+        </table>
+    </div>
+    <script>
+
+
+
+
+            dbConfig = new URLSearchParams();
+    dbConfig.append('hostname', 'localhost');
+    dbConfig.append('username', 'imartins01');
+    dbConfig.append('password', '6rYchm9BmDrNmKlW');
+    dbConfig.append('database', 'CSC1034_CW_30');
+    dbConnectorUrl = 'https://imartins01.webhosting1.eeecs.qub.ac.uk/dbConnector.php';
+
+        //GAME ID
+        let gameID = sessionStorage.getItem("gameID");
+        console.log(gameID);
+        //CHARACTER ID
+        let characterID=0;
+        //EVENT ID
+        let eventID = 2;
+        sessionStorage.setItem("eventID", eventID);
+
+        
+async function updateCharacter(characterName){
+
+    if(characterName == 'Morgan Leclair'){
+        characterID = 40;
+        sessionStorage.setItem("characterID", characterID);
+        console.log(characterID);
+    }else if(characterName == 'Scarlett McShane'){
+        characterID = 41;
+        sessionStorage.setItem("characterID", characterID);
+        console.log(characterID);
+    }else if(characterName == 'Riley Hook'){
+        characterID = 42;
+        sessionStorage.setItem("characterID", characterID);
+        console.log(characterID);
+    }else{
+        console.log("Error getting character in selection statement");
+    }
+
+    console.log("Clicked");
+
+    //1 is true = whiteMode
+    //0 is false = dark Mode
+
+    //QUERY
+    let sqlQuery = `UPDATE gameTBL SET characterID = ${characterID} WHERE gameID = ${gameID}`;
+    try {
+        dbConfig.set("query", sqlQuery); // Ensure `dbConfig` is valid
+        //Log Query
+        console.log(dbConfig.toString());
+    } catch (error) {
+        console.error("Error setting query in dbConfig:", error);
+        return; // Exit if there's an error
+    }
+
+    try {
+        let response = await fetch(dbConnectorUrl, {
+            method: "POST",
+            body: dbConfig
+        });
+
+        let result = await response.json();
+        console.log("response processed");
+
+        if (result.success) {
+            console.log("response success");
+
+            // ✅ NEW: redirect ALL users to the game (main menu)
+            window.location.href = "VideoLore.html";
+
+        }
+    } catch (error) {
+        console.error("Error during preferances:", error);
+    }
+};
+        </script>
+        
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Preferances</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: serif;
+            background-color: black;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #d4af37;
+            text-shadow: 2px 2px 5px black;
+            text-align: center;
+        }
+
+        .container {
+            padding: 40px;
+            border-radius: 15px;
+            border: 3px solid goldenrod;
+            box-shadow: 0px 0px 15px goldenrod;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+
+        h1 {
+            font-size: 3em;
+            font-family: 'Pirata One', cursive;
+            color: #ffdd44;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px black;
+        }
+
+        p {
+            font-size: 1.4em;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        #menu{
+            margin: 20px;
+            background:#d4af37;
+            color: black;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 20px;
+            border: 2px solid goldenrod;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s
+        }
+
+        #darkMode {
+            background:#d4af37;
+            color: black;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 20px;
+            border: 2px solid goldenrod;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        #lightMode {
+            background:#d4af37;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 20px;
+            border: 2px solid goldenrod;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+    </style>
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>User Preferances</h1>
+        <p>The game is automatically in Dark Mode</p>
+        <p>Choose between Dark Mode and Light Mode</p>
+        <button id="darkMode" onclick="setDark()">Dark Mode</button>
+        <button id="lightMode" onclick="setLight()">Light Mode</button>
+        
+    </div>
+    <button id="menu">Return to Menu</button>
+    <script>
+        
+        //SETTING UP dbConfig and ConnectorUrl
+ dbConfig = new URLSearchParams();
+    dbConfig.append('hostname', 'localhost');
+    dbConfig.append('username', 'imartins01');
+    dbConfig.append('password', '6rYchm9BmDrNmKlW');
+    dbConfig.append('database', 'CSC1034_CW_30');
+    dbConnectorUrl = 'https://imartins01.webhosting1.eeecs.qub.ac.uk/dbConnector.php';
+
+        let userID = sessionStorage.getItem("userID");
+        console.log(userID);
+        //Contrast Mode is automatically 0
+        let contrastMode = 0;
+
+        
+let menu = document.getElementById("menu");
+menu.addEventListener("click", async function (event) {
+
+    console.log("Clicked");
+
+    //1 is true = whiteMode
+    //0 is false = dark Mode
+
+    //QUERY
+    let sqlQuery = `UPDATE userPreferencesTBL SET contrastMode = '${contrastMode}' WHERE userID = '${userID}'`;
+    try {
+        dbConfig.set("query", sqlQuery); // Ensure `dbConfig` is valid
+        //Log Query
+        console.log(dbConfig.toString());
+    } catch (error) {
+        console.error("Error setting query in dbConfig:", error);
+        return; // Exit if there's an error
+    }
+
+    try {
+        let response = await fetch(dbConnectorUrl, {
+            method: "POST",
+            body: dbConfig
+        });
+
+        let result = await response.json();
+        console.log("response processed");
+
+        if (result.success) {
+            console.log("response success");
+            sessionStorage.setItem("contrast", contrastMode);
+
+            // ✅ NEW: redirect ALL users to the game (main menu)
+            window.location.href = "index.html";
+
+        }
+    } catch (error) {
+        console.error("Error during preferances:", error);
+    }
+ });
+
+
+        function setDark(){
+            document.body.style.backgroundColor="black";
+            document.body.style.color="#d4af37";
+            document.body.textShadow="black";
+            menu.style.color="black";
+            contrastMode = 0;
+            if(contrastMode ==0){
+            console.log("contrastMode is 0 (dark)");
+        }
+        if(contrastMode==1){
+            console.log("contrastMode is 1 (light)");
+        }
+            
+    
+        }
+
+        function setLight(){
+            document.body.style.backgroundColor="#dddddd";
+            document.body.style.color="black";
+            document.body.style.textShadow="2px 2px 5px #d4af37";
+            menu.style.color="#dddddd";
+            contrastMode = 1;
+            if(contrastMode ==0){
+            console.log("contrastMode is 0 (dark)");
+        }
+        if(contrastMode==1){
+            console.log("contrastMode is 1 (light)");
+        }
+
+    
+        }
+    </script>
+</body>
+</html>

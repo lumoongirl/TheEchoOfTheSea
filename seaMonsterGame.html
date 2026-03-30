@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo of the Sea</title>
+    <style rel="stylesheet" type="text/css">
+
+        body{
+            background-color: blue;
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            height:100vh;
+            margin:0;
+            background-color: black;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 25px;
+            
+            
+            
+        }
+        #gameFrame{
+            background-color: aliceblue;
+            height:100vh;
+            width:100vw;
+            position: relative;
+            display:flex;
+            justify-content: center;
+            overflow: hidden;
+            background-image: url('images/backgroundWithRocks.jpg');
+            background-size: cover;
+        }
+        .seaMonster{
+            
+            width:20%;
+            height:70%; 
+            position:absolute;
+            bottom:-70%;
+            transition: all .5s;
+           
+
+                      
+        }
+
+        .seaMonster.showing{
+            bottom:0px;
+        }
+
+        .seaMonster.dead{
+            height:10%;
+        }
+        
+        #monster1{left:10%}
+        #monster2{left:35%}
+        #monster3{left:65%}
+
+        #healthBar{
+            position: absolute;
+            top:20px;
+            height:10%;
+            width:80%;
+            background-color: lightcoral;
+            transition: width .5s;
+            border-radius: 20px;
+            border: 3px black solid;
+        }
+
+        img{
+            height:100%;
+            width: 100%;
+        }
+
+
+
+        
+
+    </style>
+    
+</head>
+
+<body>
+    
+    <div id="gameFrame">
+        <div id="healthBar"><p>SHIP CONDITION</p></div>
+        <div class="seaMonster" id="monster1" onclick="iShoot(this)"></div>
+        <div class="seaMonster" id="monster2" onclick="iShoot(this)"></div>
+        <div class="seaMonster" id="monster3" onclick="iShoot(this)"></div>
+        
+    </div>
+    <script src="js/timer.js"></script>
+    <script>
+
+        function iShoot(seaMonster){
+            seaMonster.classList.add("dead");
+
+
+            if(!alive().length){
+                window.location.href="winSeaMonster.html";
+                
+            }
+        }
+
+        function seaMonsterAttacksMe(seaMonster){
+seaMonster.classList.add("showing"); 
+                      
+            
+            switchSeaMonsterImage(seaMonster, "images/monster2.png");
+
+            setTimeout( ()=> {
+                seaMonsterHurtsMe(seaMonster);
+
+            }, 600);
+            
+
+            setTimeout( ()=> {
+
+                
+                seaMonster.classList.remove("showing");
+                switchSeaMonsterImage(seaMonster, "images/monster2.png");
+            }, 2000);
+
+        }
+
+            function seaMonsterHurtsMe(seaMonster){
+                if(!seaMonster.classList.contains("dead")){
+            seaMonster.classList.add("attack");
+            
+            
+            updateHealthPoints(healthPoints-20);
+
+            setTimeout( ()=> {
+                switchSeaMonsterImage(seaMonster, "images/monster1.png");
+                seaMonster.classList.remove("attack");
+            }, 200);
+            }
+        }
+
+         // Function to add the initial image to the seaMonster divs
+    function addSeaMonsterImage(seaMonster) {
+        const img = document.createElement("img");
+        img.src = "images/monster2.png"; // Set the default normal image
+        img.alt = "Sea Monster";
+        img.classList.add("sea-monster-image"); // Optional: Add a class for styling
+        seaMonster.appendChild(img);
+    }
+
+    // Function to switch the sea monster image
+    function switchSeaMonsterImage(seaMonster, imagePath) {
+        const img = seaMonster.querySelector("img");
+        if (img) {
+            img.src = imagePath; // Update the source of the existing image
+        }
+    }
+
+    // Example: Adding images to all sea monster divs when the page loads
+    document.querySelectorAll(".seaMonster").forEach(seaMonster => {
+        addSeaMonsterImage(seaMonster);
+    });
+
+        
+
+        
+
+        function alive(){
+            return document.querySelectorAll(".seaMonster:not(.dead)");
+        }
+
+        function randomAttack(){
+            let randomMonster = Math.random() * alive().length;
+            randomMonster = Math.floor(randomMonster);
+            let seaMonster = alive()[randomMonster];
+
+            let randomDelay = Math.random() * 20 + 1000;
+            setTimeout( ()=> {
+                seaMonsterAttacksMe(seaMonster);
+                randomAttack();
+            }, randomDelay); 
+        }
+randomAttack();
+
+let healthPoints = 100;
+function updateHealthPoints(points){
+    healthPoints = points;
+    let healthBar = document.querySelector("#healthBar");
+    healthBar.style.width = points + "%";
+    healthBar.textContent= points + "%";
+
+    if(healthPoints < 1){
+        window.location.href="gameover.html";
+    }
+}
+
+
+    </script>
+
+</body>
+</html>

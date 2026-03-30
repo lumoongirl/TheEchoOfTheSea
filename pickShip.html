@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Echo Of The Sea</title>
+    <link rel="stylesheet" href="css/pickShip.css">
+</head>
+<body>
+    <div class="left-section" style="background-image: url('images/treasuremap.jpeg'); background-size: cover;">
+        <div class="options-container">
+            <button class="options" id="ship1" style="background-image: url('images/oceanBackground.jpg');" onclick="updateShip('BlackPearl')"><img src="images/ship1.png"> </button>
+            <button class="options" id="ship2" style="background-image: url('images/oceanBackground.jpg');" onclick="updateShip('Voyager')"><img src="images/ship2.png"></button>
+            <button class="options" id="ship3" style="background-image: url('images/oceanBackground.jpg');" onclick="updateShip('GoldenHorizon')"><img src="images/ship3.png"></button>
+
+        </div>
+        <div class="text-box">
+            <p class="dialogue"></p>
+        </div>
+            
+    </div>
+    
+    <div class="right-section">
+        <h2>Inventory</h2>
+        <div class="inventory">
+            <div>1</div><div>2</div><div>3</div>
+            <div>4</div><div>5</div><div>6</div>
+        </div>
+        <h2>Status</h2>
+        <div class="status-bar"><div class="progress" style="width: 25%;">Navigation</div></div>
+        <div class="status-bar"><div class="progress" style="width: 25%;">Battling</div></div>
+        <div class="status-bar"><div class="progress" style="width: 25%;">Minigames</div></div>
+    </div>
+
+    <button class="save-button" onclick="saveGame()">Save & Exit</button>
+    
+    <script src="js/contrast.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/pickShip.js"></script>
+    <script>
+         dbConfig = new URLSearchParams();
+    dbConfig.append('hostname', 'localhost');
+    dbConfig.append('username', 'imartins01');
+    dbConfig.append('password', '6rYchm9BmDrNmKlW');
+    dbConfig.append('database', 'CSC1034_CW_30');
+    dbConnectorUrl = 'https://imartins01.webhosting1.eeecs.qub.ac.uk/dbConnector.php';
+
+        //GAME ID
+        let gameID = sessionStorage.getItem("gameID");
+        console.log(gameID);
+        //SHIP ID
+        let shipID=0;
+        //EVENT ID
+        let eventID = 3;
+        sessionStorage.setItem("eventID", eventID);
+
+        
+async function updateShip(shipName){
+
+    if(shipName == 'BlackPearl'){
+        shipID = 1;
+        sessionStorage.setItem("shipID", shipID);
+        console.log(shipID);
+    }else if(shipName == 'Voyager'){
+        shipID = 2;
+        sessionStorage.setItem("shipID", shipID);
+        console.log(shipID);
+    }else if(shipName == 'GoldenHorizon'){
+        shipID = 3;
+        sessionStorage.setItem("shipID", shipID);
+        console.log(shipID);
+    }else{
+        console.log("Error getting ship in selection statement");
+    }
+
+    console.log("Clicked");
+
+    //1 is true = whiteMode
+    //0 is false = dark Mode
+
+    //QUERY
+    let sqlQuery = `UPDATE gameTBL SET shipID = ${shipID} WHERE gameID = ${gameID}`;
+    try {
+        dbConfig.set("query", sqlQuery); // Ensure `dbConfig` is valid
+        //Log Query
+        console.log(dbConfig.toString());
+    } catch (error) {
+        console.error("Error setting query in dbConfig:", error);
+        return; // Exit if there's an error
+    }
+
+    try {
+        let response = await fetch(dbConnectorUrl, {
+            method: "POST",
+            body: dbConfig
+        });
+
+        let result = await response.json();
+        console.log("response processed");
+
+        if (result.success) {
+            console.log("response success");
+
+            // ✅ NEW: redirect ALL users to the game (main menu)
+            window.location.href = "northOrSouth.html";
+
+        }
+    } catch (error) {
+        console.error("Error during preferances:", error);
+    }
+};
+    </script>
+    <script src="js/saveGame.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!-- profile.html - User Profile -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Summary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: serif;
+            background: url('images/treasuremap.jpeg') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #d4af37;
+            text-shadow: 2px 2px 5px black;
+            text-align: center;
+        }
+
+        .summary-container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            border: 3px solid goldenrod;
+            box-shadow: 0px 0px 15px goldenrod;
+            animation: fadeIn 1.5s ease-in-out;
+            max-width: 600px;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            font-family: 'Pirata One', cursive;
+            color: #ffdd44;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px black;
+        }
+
+        p {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            max-width: 500px;
+        }
+        .game-button {
+            background: #d4af37;
+            color: black;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 20px;
+            border: 2px solid goldenrod;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .game-button:hover {
+            background: #f1c232;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="summary-container">
+        <h2>User Profile</h2>
+    <button class="game-button" onclick="alert('Edit Profile Coming Soon')">Edit Profile</button>
+    <button class="game-button" onclick="location.href='index.html'">Return to Menu</button>
+    </div>
+    
+</body>
+</html>

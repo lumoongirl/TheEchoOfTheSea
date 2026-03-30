@@ -1,0 +1,121 @@
+body {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height: 100vh;
+    margin: 0;
+    background-color: #1e1e1e;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.left-section {
+    width: 60%;
+    position: relative;
+}
+
+.text-box {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.choices {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.choices button {
+    margin: 5px;
+    padding: 10px;
+    background: #d4af37;
+    border: none;
+    cursor: pointer;
+    color: black;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.right-section {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.inventory {
+    display: grid;
+    grid-template-columns: repeat(3, 50px);
+    grid-template-rows: repeat(2, 50px);
+    gap: 5px;
+    background: rgba(81, 81, 81);
+    padding: 50px;
+    border-radius: 50px;
+}
+
+.inventory div {
+    width: 50px;
+    height: 50px;
+    background: rgba(170, 169, 169);
+    display: flex;
+    justify-content: center;
+    size: 50px;
+    align-items: center;
+}
+
+.inventory-options{
+    height:100%;
+}
+
+.status-bar {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.status-bar div {
+    background: rgb(184, 134, 11); /* Gold */
+    height: 20px;
+    border-radius: 5px;
+    border-color: white;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.progress {
+    height: 100%;
+    background: limegreen;
+}
+
+.save-button {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    background: red;
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.game-button {
+    background: #d4af37;
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 12px 20px;
+    border: 2px solid goldenrod;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+

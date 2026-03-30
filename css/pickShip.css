@@ -1,0 +1,141 @@
+body {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height: 100vh;
+    margin: 0;
+    background-color: #1e1e1e;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.left-section {
+    width: 60%;
+    position: relative;
+}
+
+.options-container{
+width:100%;
+height:80%;
+display: flex;
+flex-direction: column;
+align-items: center;
+
+}
+
+.options{
+    background-position-y: 300px;
+    height:30%;
+    border-radius: 10px;
+    width:60%;
+    margin:5px;
+    box-shadow: 0px 0px 15px lightskyblue;
+    animation: fadeIn 1.5s ease-in-out;
+    
+}
+
+.inventory-images{
+    height:100%;
+}
+
+
+.options:hover{
+    transform: scale(1.05);
+}
+
+img{
+    height:100%;
+    
+
+}
+
+
+
+.text-box {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 10px;
+    height:15%;
+}
+
+.choices {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.choices button {
+    margin: 5px;
+    padding: 10px;
+    background: #d4af37;
+    border: none;
+    cursor: pointer;
+    color: black;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.right-section {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.inventory {
+    display: grid;
+    grid-template-columns: repeat(3, 50px);
+    grid-template-rows: repeat(2, 50px);
+    gap: 5px;
+    background: rgba(81, 81, 81);
+    padding: 50px;
+    border-radius: 50px;
+}
+
+.inventory div {
+    width: 50px;
+    height: 50px;
+    background: rgba(170, 169, 169);
+    display: flex;
+    justify-content: center;
+    size: 50px;
+    align-items: center;
+}
+
+.status-bar {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.status-bar div {
+    background: rgb(184, 134, 11); /* Gold */
+    height: 20px;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.progress {
+    height: 100%;
+    background: limegreen;
+}
+
+.save-button {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    background: red;
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}

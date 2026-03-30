@@ -1,0 +1,49 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Echo Of The Sea</title>
+    <link rel="stylesheet" href="css/northOrSouth.css">
+</head>
+<body>
+    <div class="left-section" style="background-image: url(images/steering.jpg); background-size: cover; background-position-y: -150px; background-position-x: center;">
+        <div class="text-box">
+            <p id="dialogue"></p>
+            <div class="choices"></div>
+        </div>
+    </div>
+    
+    <div class="right-section">
+        <h2>Inventory</h2>
+        <div class="inventory">
+            <div>1</div><div>2</div><div>3</div>
+            <div>4</div><div>5</div><div>6</div>
+        </div>
+        <h2>Status</h2>
+        <div class="status-bar"><div class="progress" style="width: 25%;">Navigation</div></div>
+        <div class="status-bar"><div class="progress" style="width: 25%;">Battling</div></div>
+        <div class="status-bar"><div class="progress" style="width: 25%;">Minigames</div></div>
+    </div>
+
+    <button class="save-button" onclick="saveGame()">Save & Exit</button>
+
+    <script src="js/contrast.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/northOrSouth.js"></script>
+    <script>
+        dbConfig = new URLSearchParams();
+    dbConfig.append('hostname', 'localhost');
+    dbConfig.append('username', 'imartins01');
+    dbConfig.append('password', '6rYchm9BmDrNmKlW');
+    dbConfig.append('database', 'CSC1034_CW_30');
+    dbConnectorUrl = 'https://imartins01.webhosting1.eeecs.qub.ac.uk/dbConnector.php';
+
+        //GAME ID
+        let gameID = sessionStorage.getItem("gameID");
+        console.log(gameID);
+        //EVENT ID
+        let eventID = 4;
+        sessionStorage.setItem("eventID", eventID);
+    </script>
+    <script src="js/saveGame.js"></script>
+</body>
+</html>

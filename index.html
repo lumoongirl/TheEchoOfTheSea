@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Echo of The Sea</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: url('images/background.png') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        .logo {
+            max-width: 700px;
+            margin-bottom: 20px;
+        }
+        
+        .wooden-board-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 500px;
+            height: 400px;
+        }
+        
+        .wooden-board {
+            width: 100%;
+            height: 100%;
+            background: url('images/wooden board.png') no-repeat center center/contain;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 80%;
+        }
+        
+        .game-button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #d4af37;
+            color: black;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: center;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .game-button:hover {
+            background: #f1c232;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <img src="images\title.png" alt="Game Logo" class="logo">
+        
+        <div class="wooden-board-container">
+            <div class="wooden-board">
+                <div class="buttons-container">
+                    <button class="game-button" id="newGameButton" onclick="checkForSavedGame1()">New Game</button>
+                    <button class="game-button" onclick="checkForSavedGame2()">Load Game</button>
+                    <button class="game-button" onclick="location.href='universalStats.html'">Universal Stats</button>
+                    <button class="game-button" onclick="location.href='preferences.html'">Profile Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--<script src="js/utilisation.js"></script>-->
+    <script> 
+
+
+  //GET USER ID  
+let userID = sessionStorage.getItem("userID");
+        console.log(userID);
+let inventoryID;
+    
+
+              //SETTING UP dbConfig and ConnectorUrl
+ dbConfig = new URLSearchParams();
+    dbConfig.append('hostname', 'localhost');
+    dbConfig.append('username', 'imartins01');
+    dbConfig.append('password', '6rYchm9BmDrNmKlW');
+    dbConfig.append('database', 'CSC1034_CW_30');
+    dbConnectorUrl = 'https://imartins01.webhosting1.eeecs.qub.ac.uk/dbConnector.php';
+        
+let newGameButton = document.getElementById("newGameButton");
+console.log(dbConfig.toString());
+
+//METHOD.....................................................
+async function checkForSavedGame1(){
+
+    console.log("Clicked");
+
+    let sqlQuery = `SELECT * FROM gameTBL WHERE userID = ${userID} AND (eventID <> 2 AND eventID <> 12 AND eventID <> 13) ORDER BY timeSave DESC LIMIT 1`;
+    try {
+        dbConfig.set("query", sqlQuery); // Ensure `dbConfig` is valid
+        //Log Query
+        console.log(dbConfig.toString());
+    } catch (error) {
+        console.error("Error setting query in dbConfig:", error);
+        return; // Exit if there's an error
+    }
+
+    try {
+        let Checkresponse = await fetch(dbConnectorUrl, {
+            method: "POST",
+            body: dbConfig
+        });
+
+        let Checkresult = await Checkresponse.json();
+        console.log("response processed");
+
+        if (Checkresult.success && Checkresult.data.length >0) {
+            console.log("response success");
+            //sessionStorage.setItem("contrast", contrastMode);
+            alert("You have began a game: Finish game to start new game.");
+            //LoadGame();
+            // ✅ NEW: redirect ALL users to the game (main menu)
+            //window.location.href = "";
+
+        }else{
+          alert("Play new game");
+          CreateNewGame();
+          
+          //window.location.href = "charSelect.html";
+        }
+    } catch (error) {
+        console.error("Error checking for saved game:", error);
+    }
+ };//end of method
+
+ //METHOD.................................................................
+ async function CreateNewGame() {
+
+  //INSERT INVENTORY
+  console.log(dbConfig.toString());
+  let insertQuery = `INSERT INTO inventoryTBL (userID) VALUES (${userID})`; //MUST FIX DATABASE RELATIONSHIP!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    try {
+        dbConfig.set("query", insertQuery); // Ensure `dbConfig` is valid
+        //Log Query
+        console.log(dbConfig.toString());
+    } catch (error) {
+        console.error("Error setting query in dbConfig:", error);
+        return; // Exit if there's an error
+    }
+
+    try {
+        let response = await fetch(dbConnectorUrl, {
+            method: "POST",
+            body: dbConfig
+        });
+
+        let result = await response.json();
+        console.log("response processed");
+
+        if (result.success) {
+            console.log("response success: inventory created");
+            //sessionStorage.setItem("contrast", contrastMode)
+            // ✅ NEW: redirect ALL users to the game (main menu)
+            //window.location.href = "";
+
+        }else{
+          console.log("Error");
+          
+          //window.location.href = "charSelect.html";
+        }
+    } catch (error) {
+        console.error("Error insertig inventory:", error);
+    }
+
+
+    //RETRIEVE INVENTORY ID.......................................
+    console.log(dbConfig.toString());
+  let sqlQuery = `SELECT * FROM inventoryTBL WHERE userID = ${userID}`; //MUST FIX DATABASE RELATIONSHIP!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    try {
+        dbConfig.set("query", sqlQuery); // Ensure `dbConfig` is valid
+        //Log Query
+        console.log(dbConfig.toString());
+    } catch (error) {
+        console.error("Error setting query in dbConfig:", error);
+        return; // Exit if there's an error
+    }
+
+    try {
+        let response = await fetch(dbConnectorUrl, {
+            method: "POST",
+            body: dbConfig
+        });
+
+        let result = await response.json();
+        console.log("response processed");
+
+        if (result.success) {
+            console.log("response success: inventory created");
+            inventoryID = result.data[result.data.length-1].inventoryID;
+            sessionStorage.setItem("inventoryID", inventoryID);
+            console.log(inventoryID);
+            //sessionStorage.setItem("contrast", contrastMode)
+            // ✅ NEW: redirect ALL users to the game (main menu)
+            //window.location.href = "";
+
+        }else{
+          console.log("Error");
+          
+          //window.location.href = "charSelect.html";
+        }
+    } catch (error) {
+        console.error("Error insertig inventory:", error);
+    }
+    //CREATE GAME SESSION
+    console.log(dbConfig.toString());
+  let newGameQuery = `INSERT INTO gameTBL (gameName, userID, inventoryID, shipID, characterID, eventID, timeTaken) VALUES ('game', ${userID}, ${inventoryID}, 4 , 43, 2, 0)`; //MUST FIX DATABASE RELATIONSHIP!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    try {
+        dbConfig.set("query", newGameQuery); // Ensure `dbConfig` is valid
+        //Log Query
+        console.log(dbConfig.toString());
+    } catch (error) {
+        console.error("Error setting query in dbConfig:", error);
+        return; // Exit if there's an error
+    }
+
+    try {
+        let gameResponse = await fetch(dbConnectorUrl, {
+            method: "POST",
+            body: dbConfig
+        });
+
+        let gameResult = await gameResponse.json();
+        console.log("response processed");
+
+        if (gameResult.success) {
+            console.log("response success: game created");
+            //sessionStorage.setItem("contrast", contrastMode)
+            // ✅ NEW: redirect ALL users to the game (main menu)
+            //window.location.href = "";
+
+        }else{
+          console.log("Error");
+          
+          //window.location.href = "charSelect.html";
+        }
+    } catch (error) {
+        console.error("Error insertig inventory:", error);
+    }
+    //RETRIEVE GAME SESSION
+    let selectQuery = `SELECT * FROM gameTBL WHERE userID = ${userID} ORDER BY timeSave DESC LIMIT 1`;
+    dbConfig.set("query", selectQuery);
+    console.log(dbConfig.toString());
+
+    try {
+        let checkResponse = await fetch(dbConnectorUrl, {
+            method: "POST",
+            body: dbConfig
+        });
+
+        let checkResult = await checkResponse.json();
+        console.log("Response processed");
+
+        if (checkResult.success && checkResult.data.length > 0) {
+            console.log("Response success");
+            let gameData = checkResult.data[0];
+      
+              // Optionally store progress in sessionStorage
+              sessionStorage.setItem("characterID", gameData.characterID);
+              sessionStorage.setItem("inventoryID", gameData.inventoryID);
+              sessionStorage.setItem("shipID", gameData.shipID);
+              sessionStorage.setItem("eventID", gameData.eventID);
+              sessionStorage.setItem("gameID", gameData.gameID);
+              sessionStorage.setItem("time", gameData.timeTaken);
+              window.location.href = "charSelect.html";
+
+              
+        }
+    } catch (error) {
+        console.error("Error retrieving game:", error);
+       // document.getElementById("registerMessage").textContent = "Something went wrong. Try again.";
+        return;
+    }
+
+
+ }//END OF METHOD
+
+ async function checkForSavedGame2(){
+
+console.log("Clicked");
+
+let sqlQuery = `SELECT * FROM gameTBL WHERE userID = ${userID} AND (eventID <> 2 AND eventID <> 12 AND eventID <> 13) ORDER BY timeSave DESC LIMIT 1`;
+try {
+    dbConfig.set("query", sqlQuery); // Ensure `dbConfig` is valid
+    //Log Query
+    console.log(dbConfig.toString());
+} catch (error) {
+    console.error("Error setting query in dbConfig:", error);
+    return; // Exit if there's an error
+}
+
+try {
+    let Checkresponse = await fetch(dbConnectorUrl, {
+        method: "POST",
+        body: dbConfig
+    });
+
+    let Checkresult = await Checkresponse.json();
+    console.log("response processed");
+
+    if (Checkresult.success && Checkresult.data.length >0) {
+        console.log("response success");
+        //sessionStorage.setItem("contrast", contrastMode);
+        alert("Loading Game.");
+        LoadGame();
+        // ✅ NEW: redirect ALL users to the game (main menu)
+        //window.location.href = "";
+
+    }else{
+      alert("No Game To Load: Play new game");
+      // CreateNewGame();
+      
+      //window.location.href = "charSelect.html";
+    }
+} catch (error) {
+    console.error("Error checking for saved game:", error);
+}
+};//end of method
+
+
+ //LOAD GAME METHOD
+ async function LoadGame(){
+
+  let sqlQuery = `SELECT eventID, gameID, timeTaken FROM gameTBL WHERE userID = ${userID} ORDER BY timeSave DESC LIMIT 1`;
+    try {
+        dbConfig.set("query", sqlQuery); // Ensure `dbConfig` is valid
+        //Log Query
+        console.log(dbConfig.toString());
+    } catch (error) {
+        console.error("Error setting query in dbConfig:", error);
+        return; // Exit if there's an error
+    }
+
+    try {
+        let Checkresponse = await fetch(dbConnectorUrl, {
+            method: "POST",
+            body: dbConfig
+        });
+
+        let Checkresult = await Checkresponse.json();
+        console.log("response processed");
+
+        if (Checkresult.success && Checkresult.data.length >0) {
+            console.log("response success");
+            let eventID = Checkresult.data[0].eventID;
+            console.log(eventID);
+            sessionStorage.setItem("eventID", eventID);
+            let gameID = Checkresult.data[0].gameID;
+            console.log(gameID);
+            sessionStorage.setItem("gameID", gameID);
+            let totalseconds = Checkresult.data[0].timeTaken;
+            sessionStorage.setItem("time", totalseconds);
+            console.log(totalseconds);
+
+            if(eventID==1){
+              window.location.href = "introScene.html";
+            }else if(eventID==3){
+window.location.href = "pickShip.html";
+            }else if(eventID==4){
+          window.location.href = "northOrSouth.html";
+            }else if(eventID==5){
+window.location.href = "seaMonster.html";
+}else if(eventID==6){
+window.location.href = "pirateScene.html";
+}else if(eventID==7){
+  window.location.href = "winSeaMonster.html";
+}else if(eventID==8){
+  window.location.href = "tavernScene.html";
+}else if(eventID==9){
+  window.location.href = "TreasureCave.html";
+}else if(eventID==10){
+  window.location.href = "caveFightScene.html";
+}else{
+  console.log("Could not load page");
+}
+
+
+        }else{
+          console.log("no response success");
+          
+          //window.location.href = "charSelect.html";
+        }
+    } catch (error) {
+        console.error("Error checking for saved game:", error);
+    }
+ 
+  
+ };//END OF METHOD
+
+      </script>
+</body>
+</html>
